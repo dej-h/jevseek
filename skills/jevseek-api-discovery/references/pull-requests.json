@@ -1,0 +1,56 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Example pull requests API", "version": "1.0.0" },
+  "paths": {
+    "/repos/{owner}/{repo}/pulls/{pull_number}": {
+      "get": {
+        "operationId": "getPullRequest",
+        "summary": "Get pull request metadata",
+        "responses": { "200": { "description": "Pull request title and status" } }
+      }
+    },
+    "/repos/{owner}/{repo}/pulls/{pull_number}/files": {
+      "parameters": [
+        { "name": "owner", "in": "path", "required": true, "schema": { "type": "string" } },
+        { "name": "repo", "in": "path", "required": true, "schema": { "type": "string" } },
+        { "$ref": "#/components/parameters/PullNumber" }
+      ],
+      "get": {
+        "operationId": "listPullRequestFiles",
+        "summary": "List pull request files and change metadata",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Changed files",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "filename": { "type": "string" },
+                      "status": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "PullNumber": {
+        "name": "pull_number",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "integer" }
+      }
+    }
+  }
+}

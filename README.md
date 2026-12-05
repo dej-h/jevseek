@@ -156,6 +156,8 @@ For an MCP catalog, the source is just the endpoint string:
 
 See [coding-agent setup and troubleshooting](docs/coding-agents.md) for source restrictions, limits, and common failures.
 
+The [JevSeek skills guide](docs/agensi.md) covers the optional local MCP companion and the standalone API discovery skill packaged for Agensi.
+
 ## When to use it
 
 - **An unfamiliar service:** you have its OpenAPI document, but no custom integration.
